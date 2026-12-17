@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #fafafa;
+  --color-ink: #18181b;
+  --font-sans: system-ui, sans-serif;
+}
+
+body {
+  @apply bg-surface text-ink font-sans;
+}
