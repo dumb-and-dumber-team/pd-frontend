@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #fafafa;
-  --color-ink: #18181b;
+  --color-canvas: #0B1120;
+  --color-panel: #151E2E;
+  --color-primary: #38BDF8;
+  --color-line: #29364A;
+  --color-ink: #F1F5F9;
+  --color-muted: #94A3B8;
   --font-sans: system-ui, sans-serif;
 }
 
 body {
-  @apply bg-surface text-ink font-sans;
+  @apply bg-canvas text-ink font-sans;
 }
