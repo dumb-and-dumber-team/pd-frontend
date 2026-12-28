@@ -20,7 +20,7 @@ export default async function PlayerLayout({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
-      <header className="border-b border-ink/15 pb-5">
+      <header className="border-b border-line pb-5">
         <Link href="/" className="font-bold hover:underline">
           PLAYDNA
         </Link>
