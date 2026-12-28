@@ -9,6 +9,9 @@ jest.mock('next/navigation', () => ({ useSelectedLayoutSegment: jest.fn() }))
 test('공통 영역에 홈 링크, 고정 서버와 분석 안내를 표시한다', () => {
   render(<><Header /><Footer /></>)
   expect(screen.getByRole('link', { name: 'PLAYDNA 홈' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('img', { name: 'PLAYDNA' })).toHaveAttribute(
+    'src', '/images/brand/logo-horizontal.png',
+  )
   expect(screen.getByRole('banner')).toHaveTextContent('KR')
   expect(screen.getByRole('contentinfo')).toHaveTextContent('공식 실력 평가는 아닙니다')
 })
