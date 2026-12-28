@@ -16,3 +16,7 @@
 body {
   @apply bg-canvas text-ink font-sans text-sm;
 }
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
