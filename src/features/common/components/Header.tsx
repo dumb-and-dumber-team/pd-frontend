@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 export default function Header() {
@@ -7,9 +8,17 @@ export default function Header() {
         <Link
           href="/"
           aria-label="PLAYDNA 홈"
-          className="inline-flex min-h-11 items-center justify-self-start rounded text-xl font-black tracking-tight transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary"
+          className="inline-flex min-h-11 items-center justify-self-start rounded transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-primary"
         >
-          PLAY<span className="text-primary">DNA</span>
+          <Image
+            src="/images/brand/logo-horizontal.png"
+            alt="PLAYDNA"
+            width={564}
+            height={118}
+            className="h-auto w-32 sm:w-40"
+            loading="eager"
+            unoptimized
+          />
         </Link>
         <span className="rounded-md border border-line bg-panel px-3 py-1 text-xs font-bold tracking-wide">
           <span className="sr-only">서버 </span>KR
