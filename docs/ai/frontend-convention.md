@@ -18,3 +18,18 @@
 - 입력과 필터는 useState, 복잡한 전이는 useReducer를 검토한다. 정렬 등 파생값은 렌더링 시 계산한다. 불필요한 effect와 메모화를 피한다. 검색 대상의 URL 보존은 추후 검토하며 필터 URL 동기화는 보류한다.
 - 로딩, 오류, 빈 결과를 구분한다. 정상 0을 보존하고 NOT_APPLICABLE과 MISSING을 구별한다.
 - globals.css의 @theme 토큰과 Tailwind 간격 및 모서리 단위를 사용한다. 모바일부터 구성하고 시맨틱 요소, 키보드 탐색, hover, focus-visible, disabled를 확인한다.
+
+## 타이포그래피
+
+Root Layout에서 로컬 Pretendard Variable을 한 번 등록한다. `globals.css`의 `@theme inline`으로 연결한 `font-sans`를 기본으로 사용한다. 글꼴을 불러오지 못하면 Next.js 보정 글꼴과 기기에 설치된 대체 글꼴을 사용한다. [폰트 라이선스](../../src/app/font/LICENSE.txt)를 폰트와 함께 관리한다.
+
+| 용도 | 글자 크기 / 줄 높이 | Tailwind 클래스 |
+| --- | --- | --- |
+| HOME 제목 | 32/40px, sm 이상 48/60px | `text-[2rem] leading-tight font-bold tracking-tight sm:text-5xl` |
+| 섹션 제목 | 20/28px | `text-xl font-bold` |
+| 본문·보조 설명 | 14/20px | `text-sm font-normal` |
+| 검색 입력 | 16/24px | `text-base font-normal` |
+| 주요 버튼·내비게이션 | 14/20px | `text-sm font-bold` |
+| Footer 브랜드명 | 16/24px | `text-base font-extrabold` |
+
+기본 글자 크기 16px 기준이다. 360px 화면에서도 긴 문구는 줄바꿈을 허용하고 텍스트 높이를 고정하지 않는다.

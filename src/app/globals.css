@@ -3,9 +3,12 @@
 @theme {
   --color-surface: #fafafa;
   --color-ink: #18181b;
-  --font-sans: system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard), "Noto Sans KR", system-ui, sans-serif;
 }
 
 body {
-  @apply bg-surface text-ink font-sans;
+  @apply bg-surface text-ink font-sans text-sm;
 }
