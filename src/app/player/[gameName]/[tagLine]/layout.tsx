@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import PlayerNavigation from '@/features/common/components/PlayerNavigation'
 
 function decodeSegment(value: string) {
   try {
@@ -19,16 +19,12 @@ export default async function PlayerLayout({
   if (!gameName || !tagLine) redirect('/')
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
-      <header className="border-b border-line pb-5">
-        <Link href="/" className="font-bold hover:underline">
-          PLAYDNA
-        </Link>
-        <p className="mt-6 text-2xl font-semibold wrap-anywhere">
-          {gameName}#{tagLine}
-        </p>
-      </header>
-      <main className="py-6">{children}</main>
-    </div>
+    <>
+      <p className="mb-4 text-2xl font-bold wrap-anywhere">
+        {gameName}<span className="text-muted">#{tagLine}</span>
+      </p>
+      <PlayerNavigation gameName={gameName} tagLine={tagLine} />
+      <div className="pt-6">{children}</div>
+    </>
   )
 }
