@@ -24,8 +24,9 @@
 ## 📦 영향 범위
 
 - [ ] HOME · 검색
-- [ ] DASHBOARD
+- [ ] 공통 플레이어 프로필
 - [ ] ANALYSIS
+- [ ] DNA
 - [ ] MATCHES
 - [ ] 접근 제한 · API 프록시
 - [ ] 공통 UI

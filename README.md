@@ -1,6 +1,19 @@
 # PLAYDNA (lol.pd)
 
-KR 솔로 랭크 플레이 스타일 분석 서비스의 프론트엔드 개발 환경입니다. 현재 / 에는 실행 확인용 문구만 있습니다. API와 비공개 접근 제한은 아직 연결하지 않았습니다.
+PLAYDNA는 KR 솔로 랭크 최근 최대 20경기를 바탕으로 플레이 스타일을 분석하는 비공개 시연용 MVP입니다. 다섯 영역의 수치로 강점과 보완점을 설명하고, 협곡 칭호 10종 중 하나로 플레이 성향을 표현합니다.
+
+## 개발 현황과 목표
+
+| 영역 | #19 문서 개정 시점 | 목표 |
+| --- | --- | --- |
+| HOME | 브랜드 로고, 서비스 소개, 분석 영역 안내 | Riot ID 검색, 잠금 티저·예시, 분석 후 실제 결과 요약 |
+| 결과 화면 | 플레이어 경로와 임시 페이지, DASHBOARD / ANALYSIS / MATCHES 내비게이션 | 공통 프로필과 ANALYSIS / DNA / MATCHES 3탭 |
+| 데이터 | 동일 출처 GET 도구와 Query Provider | 통합 분석 결과 재사용, 취소·오류·재시도 처리 |
+| 접근 제한 | 미구현 | 비공개 시연 전 Next 프록시와 Basic Auth 적용 |
+
+검색 성공 시 **ANALYSIS**에서 점수와 근거를 확인합니다. **DNA**는 칭호·짝꿍·도감·공유를, **MATCHES**는 분석에 사용한 경기 목록을 담당합니다. 이 흐름은 [목표 화면 정의](docs/SCREEN_SPEC.md)이며 현재 검색과 실제 API 연동은 구현 전입니다.
+
+FE 담당자는 공통 기반과 HOME·ANALYSIS·DNA, BE 저장소의 경기별 Java 지표 추출을 맡습니다. BE 담당자는 서버 분석과 MATCHES 화면·전용 테스트를 맡습니다. [협업 범위](docs/ai/frontend-convention.md)와 [API 계약 확인 항목](docs/ai/api-convention.md)을 참고하세요.
 
 ## 로컬 실행
 
@@ -22,7 +35,7 @@ npm run dev
 | npm run lint | ESLint로 Next.js 규칙과 명시적 any 검사 |
 | npm run typecheck | 라우트 타입 생성 후 출력 없이 타입 검사 |
 | npm run test:unit | Jest 단위 및 통합 테스트 |
-| npm run test:e2e | Chromium으로 초기 화면 검사 |
+| npm run test:e2e | Chromium으로 HOME과 플레이어 화면 이동 검사 |
 | npm run test | Jest 성공 후 Playwright 실행 |
 
 E2E는 127.0.0.1의 3177 포트에 개발 서버를 직접 띄웁니다. 같은 작업 폴더의 개발 서버를 먼저 종료하고 브라우저를 설치한 사용자 환경에서 실행합니다.
@@ -35,8 +48,8 @@ E2E는 127.0.0.1의 3177 포트에 개발 서버를 직접 띄웁니다. 같은 
 | --- | --- |
 | package.json, package-lock.json | 실행 명령과 직접 및 전이 의존성 버전을 고정해 환경을 재현합니다. |
 | tsconfig.json, eslint.config.mjs | strict와 @/ 별칭을 적용하고 Next 기본 규칙과 타입 규칙을 함께 검사합니다. |
-| postcss.config.mjs, src/app/globals.css | Tailwind 4를 PostCSS에 연결하고 임시 색상 및 글꼴을 한곳에서 관리합니다. |
-| src/app/layout.tsx, page.tsx | 한국어 문서와 메타데이터를 설정하고 기본 라우트 실행을 확인합니다. |
+| postcss.config.mjs, src/app/globals.css | Tailwind 4를 PostCSS에 연결하고 공통 색상 및 글꼴을 한곳에서 관리합니다. |
+| src/app/layout.tsx, page.tsx | 한국어 문서와 메타데이터를 설정하고 공통 레이아웃과 HOME을 구성합니다. |
 | src/app/providers.tsx, src/lib/query-client.ts | 클라이언트 경계와 캐시 정책을 분리합니다. |
 | src/lib/api.ts | 브라우저 GET 요청의 취소와 오류 처리를 통일합니다. |
 | jest.config.mjs, jest.setup.ts | next/jest 변환과 DOM 검증을 설정합니다. 별도 TS 설정 로더가 필요 없는 ESM을 사용합니다. |
