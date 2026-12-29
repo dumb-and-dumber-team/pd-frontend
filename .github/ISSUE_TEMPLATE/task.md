@@ -38,8 +38,9 @@ assignees: ""
 ## 📍 작업 영역
 
 - [ ] HOME · 검색
-- [ ] DASHBOARD
+- [ ] 공통 플레이어 프로필
 - [ ] ANALYSIS
+- [ ] DNA
 - [ ] MATCHES
 - [ ] 접근 제한 · API 프록시
 - [ ] 공통 UI
@@ -47,6 +48,7 @@ assignees: ""
 - [ ] 테스트
 - [ ] 설정 · 배포
 - [ ] 문서
+- [ ] GitHub 협업 규칙
 
 ## 🔗 참고 · 의존성
 
