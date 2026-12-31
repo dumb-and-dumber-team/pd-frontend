@@ -1,4 +1,6 @@
-export default function HomeHero() {
+import type { ReactNode } from 'react'
+
+export default function HomeHero({ children }: { children: ReactNode }) {
   return (
     <section className="relative isolate -mt-8 overflow-hidden pt-12 pb-9 text-center sm:pt-20 sm:pb-12">
       <div
@@ -27,7 +29,8 @@ export default function HomeHero() {
       <p className="mt-3 text-base leading-relaxed text-balance break-keep text-muted sm:text-lg">
         최근 솔로 랭크 경기로 알아보는 나만의 플레이 스타일
       </p>
-      <p className="mt-6 text-sm text-muted">KR 서버 · 솔로 랭크 · 최대 20경기</p>
+      <div className="mx-auto mt-7 max-w-3xl">{children}</div>
+      <p className="mt-4 text-sm text-muted">KR 서버 · 솔로 랭크 · 최대 20경기</p>
     </section>
   )
 }
