@@ -2,30 +2,30 @@
 
 import Link from 'next/link'
 import { useSelectedLayoutSegment } from 'next/navigation'
+import { playerPath } from '@/features/common/utils/player-path'
 
 const MENUS = [
-  { segment: null, label: 'DASHBOARD' },
   { segment: 'analysis', label: 'ANALYSIS' },
+  { segment: 'dna', label: 'DNA' },
   { segment: 'matches', label: 'MATCHES' },
-]
+] as const
 
 type PlayerNavigationProps = {
   gameName: string
   tagLine: string
 }
 
-export default function PlayerNavigation({ gameName, tagLine }: PlayerNavigationProps) {
+export default function PlayerNavigation(player: PlayerNavigationProps) {
   const activeSegment = useSelectedLayoutSegment()
-  const basePath = `/player/${encodeURIComponent(gameName)}/${encodeURIComponent(tagLine)}`
 
   return (
-    <nav aria-label="플레이어 결과" className="flex border-b border-line">
+    <nav aria-label="플레이어 결과" className="grid grid-cols-3 border-b border-line">
       {MENUS.map(({ segment, label }) => (
         <Link
           key={label}
-          href={segment ? `${basePath}/${segment}` : basePath}
+          href={playerPath(player, segment)}
           aria-current={activeSegment === segment ? 'page' : undefined}
-          className="flex min-h-12 flex-1 items-center justify-center border-b-2 border-transparent px-1 text-sm font-bold text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-[current=page]:border-primary aria-[current=page]:text-primary sm:flex-none sm:px-6 sm:tracking-wide"
+          className="flex min-h-12 items-center justify-center border-b-2 border-transparent px-1 text-sm font-bold text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-[current=page]:border-primary aria-[current=page]:text-primary sm:tracking-wide"
         >
           {label}
         </Link>

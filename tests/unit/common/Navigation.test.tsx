@@ -16,16 +16,18 @@ test('공통 영역에 홈 링크, 고정 서버와 분석 안내를 표시한�
   expect(screen.getByRole('contentinfo')).toHaveTextContent('공식 실력 평가는 아닙니다')
 })
 
-test.each<[string | null, string]>([
-  [null, 'DASHBOARD'],
+test.each([
   ['analysis', 'ANALYSIS'],
+  ['dna', 'DNA'],
   ['matches', 'MATCHES'],
 ])('%s 경로에서 현재 메뉴만 표시하고 플레이어 경로를 유지한다', (segment, label) => {
   jest.mocked(useSelectedLayoutSegment).mockReturnValue(segment)
   render(<PlayerNavigation gameName="테스트 유저" tagLine="KR1" />)
   const base = `/player/${encodeURIComponent('테스트 유저')}/KR1`
-  expect(screen.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
-    base, `${base}/analysis`, `${base}/matches`,
+  const links = screen.getAllByRole('link')
+  expect(links.map(link => link.textContent)).toEqual(['ANALYSIS', 'DNA', 'MATCHES'])
+  expect(links.map(link => link.getAttribute('href'))).toEqual([
+    `${base}/analysis`, `${base}/dna`, `${base}/matches`,
   ])
   expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(label)
 })
