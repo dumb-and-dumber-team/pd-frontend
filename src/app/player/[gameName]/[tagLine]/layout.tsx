@@ -1,22 +1,14 @@
 import { redirect } from 'next/navigation'
 import PlayerNavigation from '@/features/common/components/PlayerNavigation'
-
-function decodeSegment(value: string) {
-  try {
-    return decodeURIComponent(value).trim()
-  } catch {
-    return ''
-  }
-}
+import { decodePlayerParams } from '@/features/common/utils/player-path'
 
 export default async function PlayerLayout({
   children,
   params,
 }: LayoutProps<'/player/[gameName]/[tagLine]'>) {
-  const route = await params
-  const gameName = decodeSegment(route.gameName)
-  const tagLine = decodeSegment(route.tagLine)
-  if (!gameName || !tagLine) redirect('/')
+  const player = decodePlayerParams(await params)
+  if (!player) redirect('/')
+  const { gameName, tagLine } = player
 
   return (
     <>
